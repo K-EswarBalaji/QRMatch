@@ -1,0 +1,15 @@
+zxing-cpp
+opencv-python-headless
+numpy
+pillow
+pymupdf
+requests
+rapidocr-onnxruntime
+scikit-learn
+tldextract
+fastapi
+uvicorn
+python-multipart
+httpx
+pytest
+segno

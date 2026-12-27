@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="description" content="QRMatch compares what a QR code's poster claims with what the code would really do">
+<title>QRMatch: check a QR code before you scan it</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png?v=2">
+<link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-safe" viewBox="0 0 24 24"><path d="M12 2.5 20 5.500v6.500c0 5-3.400 8-8 9.500-4.600-1.500-8-4.500-8-9.500V5.500z"/><path d="m8.500 12 2.500 2.500 4.500-4.500"/></symbol>
+  <symbol id="i-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.100 9a3 3 0 0 1 5.800 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7l-1.700 1.700"/><path d="M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7l1.700-1.700"/></symbol>
+  <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M6 3h12M6 8h12M6 13l8.500 8M6 13h3M9 13c6.700 0 6.700-10 0-10"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.800a15 15 0 0 1 20 0M5 12.900a10 10 0 0 1 14 0M8.500 16.400a5 5 0 0 1 7 0"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11.500l3 3 3-3M11 18.500h2"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8.500h8M8 12h5"/></symbol>
+  <symbol id="i-contact" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6.500"/><path d="M18.300 10.200A6.500 6.500 0 1 1 10.400 18.300M8 7h1v4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.500 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="qr" viewBox="0 0 21 21"><path fill="currentColor" stroke="none" shape-rendering="crispEdges" d="M0 0h7v1h-7zM10 0h3v1h-3zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h3v1h-3zM12 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h3v1h-3zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM9 7h1v1h-1zM0 8h5v1h-5zM6 8h3v1h-3zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM0 9h2v1h-2zM4 9h2v1h-2zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h4v1h-4zM17 9h1v1h-1zM20 9h1v1h-1zM0 10h2v1h-2zM3 10h2v1h-2zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h5v1h-5zM18 10h2v1h-2zM0 11h3v1h-3zM4 11h1v1h-1zM8 11h2v1h-2zM12 11h2v1h-2zM15 11h1v1h-1zM18 11h3v1h-3zM1 12h8v1h-8zM10 12h1v1h-1zM12 12h1v1h-1zM15 12h2v1h-2zM18 12h3v1h-3zM8 13h1v1h-1zM10 13h2v1h-2zM14 13h1v1h-1zM17 13h1v1h-1zM0 14h7v1h-7zM8 14h1v1h-1zM11 14h2v1h-2zM14 14h1v1h-1zM16 14h2v1h-2zM19 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM9 15h5v1h-5zM18 15h2v1h-2zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM8 16h1v1h-1zM11 16h2v1h-2zM14 16h5v1h-5zM20 16h1v1h-1zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM8 17h3v1h-3zM14 17h1v1h-1zM16 17h3v1h-3zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h2v1h-2zM15 18h3v1h-3zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM0 20h7v1h-7zM8 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM17 20h2v1h-2z"/></symbol>
+</svg>
+
+<a class="skip" href="#content">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a href="/" class="brand"><img src="/icon.svg?v=2" alt="" width="28" height="28">QRMatch</a>
+    <nav id="nav" class="nav" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/#checks">What it checks</a>
+      <a href="/#answers">The four answers</a>
+      <a href="/#safety">Safety</a>
+    </nav>
+    <button id="cta" type="button" class="btn small primary">Check a code</button>
+    <button id="menu" type="button" class="btn small menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div id="content">
+<main id="home">
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>Check a QR code before you scan it</h1>
+      <p class="lead">Photograph the code together with the poster, sticker or sign around it. QRMatch compares what the
+        poster claims with what the code would really do.</p>
+      <div class="actions">
+        <input id="camera" class="vh" type="file" accept="image/*" capture="environment">
+        <label class="btn primary" for="camera"><svg class="icon"><use href="#i-camera"/></svg>Take a photo</label>
+        <input id="pick" class="vh" type="file" accept="image/*,.pdf,.eml,message/rfc822">
+        <label class="btn" for="pick"><svg class="icon"><use href="#i-file"/></svg>Choose a file</label>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p class="note">Works with photos, screenshots, PDFs and saved emails</p>
+    </div>
+
+    <figure class="scene">
+      <div class="sign" aria-hidden="true">
+        <div class="sign-top"><span class="sign-p">P</span><span><b>City Parking</b><br>Scan to pay for parking</span></div>
+        <div class="slot">
+          <svg class="qr under"><use href="#qr"/></svg>
+          <div class="sticker"><svg class="qr"><use href="#qr"/></svg><i class="sweep"></i></div>
+        </div>
+      </div>
+      <div class="verdict-card Stop float">
+        <div class="verdict-head"><svg class="icon"><use href="#i-stop"/></svg><p class="verdict-word">Stop</p></div>
+        <div class="pair">
+          <div class="pair-side"><p class="label">It says</p><p class="claim">City Parking</p><p class="sub">Scan to pay for parking</p></div>
+          <span class="mark no" role="img" aria-label="does not match">&ne;</span>
+          <div class="pair-side"><p class="label">It does</p><p class="claim mono">pay-cityparking.top</p><p class="sub">A website made 3 days ago</p></div>
+        </div>
+      </div>
+      <figcaption>Example: a fake sticker pasted over the code on a parking sign</figcaption>
+    </figure>
+  </section>
+
+  <section id="how" class="band wrap split">
+    <div class="band-head"><h2>One photo, two questions</h2>
+      <p>Most scanners only look inside the code. QRMatch also reads what is printed around it, because that is where a scam gives itself away.</p></div>
+    <ol class="how">
+      <li><h3>Photograph the whole poster</h3><p>Get the name, logo or sign in the picture, not just the code.</p></li>
+      <li><h3>QRMatch reads both sides</h3><p>It works out who the poster claims to be, and where the code would really take you or your money.</p></li>
+      <li><h3>You get one clear answer</h3><p>Safe, Caution, Stop or Can't tell, with the reason in plain words and every step it took.</p></li>
+    </ol>
+  </section>
+
+  <section id="checks" class="band wrap">
+    <div class="band-head"><h2>Every kind of code, not only links</h2></div>
+    <ul class="checks">
+      <li><svg class="icon"><use href="#i-link"/></svg><h3>Website link</h3><p>Whose site it is, how new it is and what the page shows</p></li>
+      <li><svg class="icon"><use href="#i-rupee"/></svg><h3>Payment</h3><p>Who gets the money, against the shop named on the poster</p></li>
+      <li><svg class="icon"><use href="#i-wifi"/></svg><h3>Wi-Fi</h3><p>Whether the network has a password and belongs to the place</p></li>
+      <li><svg class="icon"><use href="#i-app"/></svg><h3>App install</h3><p>Whether it is the brand's own app, from a real app store</p></li>
+      <li><svg class="icon"><use href="#i-message"/></svg><h3>Message or call</h3><p>Paid numbers, and personal numbers posing as a helpline</p></li>
+      <li><svg class="icon"><use href="#i-contact"/></svg><h3>Contact card</h3><p>An ordinary number saved under a company's name</p></li>
+      <li><svg class="icon"><use href="#i-coin"/></svg><h3>Crypto</h3><p>Whether the wallet matches the one printed on the poster</p></li>
+      <li><svg class="icon"><use href="#i-layers"/></svg><h3>Pasted stickers</h3><p>Signs that one code was stuck on top of another</p></li>
+    </ul>
+  </section>
+
+  <section id="answers" class="band wrap">
+    <div class="band-head"><h2>Four answers, and what to do next</h2></div>
+    <ul class="answers">
+      <li class="Safe"><svg class="icon"><use href="#i-safe"/></svg><h3>Safe</h3><p>The code does what the poster says. Still read the name on your payment app before you pay.</p></li>
+      <li class="Caution"><svg class="icon"><use href="#i-alert"/></svg><h3>Caution</h3><p>Something doesn't add up. Check with the staff or the official website first.</p></li>
+      <li class="Stop"><svg class="icon"><use href="#i-stop"/></svg><h3>Stop</h3><p>The code doesn't match its poster. Don't open it and don't pay.</p></li>
+      <li class="unknown"><svg class="icon"><use href="#i-unknown"/></svg><h3>Can't tell</h3><p>QRMatch couldn't see enough to judge. Try a closer photo, or don't use the code.</p></li>
+    </ul>
+  </section>
+
+  <section id="safety" class="band wrap">
+    <div class="safety">
+      <div><h2>Your phone never opens the code</h2>
+        <p>Links are opened on the QRMatch laptop, inside a sealed safe box, so a bad page never reaches you.</p></div>
+      <ul>
+        <li><svg class="icon"><use href="#i-check"/></svg>The safe box can't reach other devices on your network</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>It never types a password or any personal detail</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>It is thrown away after every check</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<main id="wait" class="wrap wait" hidden>
+  <div class="scanner" aria-hidden="true"><svg class="qr"><use href="#qr"/></svg><i class="sweep"></i></div>
+  <div>
+    <h1>Checking the code</h1>
+    <p class="lead">This usually takes 30 to 60 seconds. Keep this page open.</p>
+    <ol id="progress" class="progress" aria-live="polite"></ol>
+    <p class="meta"><span id="wait-secs">0</span> s so far</p>
+  </div>
+</main>
+
+<main id="result" class="wrap result" hidden>
+  <div class="cols">
+    <div class="col">
+      <section id="card" class="verdict-card">
+        <div class="verdict-head">
+          <svg class="icon"><use id="v-icon" href="#i-unknown"/></svg>
+          <div><h1 class="verdict-word" id="v-word"></h1><p class="verdict-reason" id="v-reason"></p></div>
+        </div>
+        <div class="pair">
+          <div class="pair-side"><p class="label">It says</p><p class="claim" id="says-org"></p><p class="sub" id="says-text"></p></div>
+          <span class="mark" id="mark" role="img"></span>
+          <div class="pair-side"><p class="label">It does</p><p class="claim mono" id="does"></p></div>
+        </div>
+      </section>
+      <p id="pay-note" class="pay-note" hidden></p>
+      <section id="signs-box" hidden><h2>Warning signs</h2><ul id="signs" class="list"></ul></section>
+    </div>
+    <div class="col">
+      <section id="shot-box" hidden>
+        <h2>What the link showed in the safe box</h2>
+        <img id="shot" alt="Screenshot of the page, taken inside the safe box">
+      </section>
+      <section id="ok-box" hidden><h2>What looked normal</h2><ul id="oks" class="list"></ul></section>
+      <details>
+        <summary>How QRMatch checked</summary>
+        <ol id="steps" class="progress"></ol>
+      </details>
+    </div>
+  </div>
+  <a href="/" class="btn primary again"><svg class="icon"><use href="#i-camera"/></svg>Check another code</a>
+</main>
+</div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><a href="/" class="brand"><img src="/icon.svg?v=2" alt="" width="28" height="28">QRMatch</a>
+      <p>Does the code match its poster?</p></div>
+    <nav aria-label="Footer"><a href="/#how">How it works</a><a href="/#checks">What it checks</a><a href="/#answers">The four answers</a><a href="/#safety">Safety</a></nav>
+    <p class="fine">QRMatch can miss things. A Safe answer lowers the risk but doesn't remove it, so always check the name before you pay.</p>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

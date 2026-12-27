@@ -1,0 +1,12 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+*.pdf
+# PDF builders and interview notes
+docs/
+# raw logs and lists of real shops and scam links
+*.log
+reports/small_shops_*
+reports/snapshots.md
+reports/live_*

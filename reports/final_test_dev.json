@@ -1,0 +1,226 @@
+{
+ "split": "dev",
+ "code": "2af5f0a6018c",
+ "ran_with": [
+  "2af5f0a6018c"
+ ],
+ "n": 386,
+ "image_ai": {
+  "train": 944,
+  "harmful": 473,
+  "cv_accuracy": 0.9
+ },
+ "systems": {
+  "saydo": {
+   "caught": 193,
+   "false_alarms": 0,
+   "caught_range": [
+    98,
+    100
+   ],
+   "false_range": [
+    0,
+    2
+   ]
+  },
+  "no_claim": {
+   "caught": 175,
+   "false_alarms": 14,
+   "caught_range": [
+    86,
+    94
+   ],
+   "false_range": [
+    4,
+    12
+   ]
+  },
+  "image_ai": {
+   "caught": 179,
+   "false_alarms": 154,
+   "caught_range": [
+    88,
+    96
+   ],
+   "false_range": [
+    74,
+    85
+   ]
+  },
+  "blocklist": {
+   "caught": 0,
+   "false_alarms": 0,
+   "caught_range": [
+    0,
+    2
+   ],
+   "false_range": [
+    0,
+    2
+   ]
+  },
+  "blocklist_best": {
+   "caught": 34,
+   "false_alarms": 0,
+   "caught_range": [
+    13,
+    24
+   ],
+   "false_range": [
+    0,
+    2
+   ]
+  }
+ },
+ "claim_effect": {
+  "only_with_claim": 18,
+  "only_without": 0,
+  "p": 7.62939453125e-06
+ },
+ "kind": {
+  "website": {
+   "harmful": 84,
+   "harmful_right": 84,
+   "nc_harmful": 81,
+   "harmless": 84,
+   "harmless_right": 82,
+   "nc_harmless": 0
+  },
+  "wifi": {
+   "harmful": 21,
+   "harmful_right": 21,
+   "nc_harmful": 21,
+   "harmless": 21,
+   "harmless_right": 21,
+   "nc_harmless": 7
+  },
+  "app_install": {
+   "harmful": 18,
+   "harmful_right": 18,
+   "nc_harmful": 12,
+   "harmless": 18,
+   "harmless_right": 18,
+   "nc_harmless": 0
+  },
+  "crypto": {
+   "harmful": 7,
+   "harmful_right": 7,
+   "nc_harmful": 7,
+   "harmless": 7,
+   "harmless_right": 7,
+   "nc_harmless": 7
+  },
+  "payment": {
+   "harmless": 42,
+   "harmless_right": 42,
+   "nc_harmless": 7,
+   "harmful": 42,
+   "harmful_right": 42,
+   "nc_harmful": 33
+  },
+  "contact": {
+   "harmless": 7,
+   "harmless_right": 7,
+   "nc_harmless": 0,
+   "harmful": 7,
+   "harmful_right": 7,
+   "nc_harmful": 7
+  },
+  "call": {
+   "harmless": 7,
+   "harmless_right": 7,
+   "nc_harmless": 0,
+   "harmful": 7,
+   "harmful_right": 7,
+   "nc_harmful": 7
+  },
+  "message": {
+   "harmful": 7,
+   "harmful_right": 7,
+   "nc_harmful": 7,
+   "harmless": 7,
+   "harmless_right": 7,
+   "nc_harmless": 7
+  }
+ },
+ "format": {
+  "poster": {
+   "harmful": 83,
+   "harmful_right": 83,
+   "nc_harmful": 74,
+   "harmless": 84,
+   "harmless_right": 84,
+   "nc_harmless": 13
+  },
+  "email": {
+   "harmful": 35,
+   "harmful_right": 35,
+   "nc_harmful": 34,
+   "harmless": 27,
+   "harmless_right": 25,
+   "nc_harmless": 0
+  },
+  "photo": {
+   "harmful": 75,
+   "harmful_right": 75,
+   "nc_harmful": 67,
+   "harmless": 75,
+   "harmless_right": 75,
+   "nc_harmless": 15
+  },
+  "card": {
+   "harmless": 7,
+   "harmless_right": 7,
+   "nc_harmless": 0
+  }
+ },
+ "link_source": {
+  "made_up": {
+   "harmful": 50,
+   "harmful_right": 50,
+   "nc_harmful": 49
+  },
+  "not a link": {
+   "harmful": 109,
+   "harmful_right": 109,
+   "nc_harmful": 94,
+   "harmless": 109,
+   "harmless_right": 109,
+   "nc_harmless": 28
+  },
+  "mendeley": {
+   "harmful": 19,
+   "harmful_right": 19,
+   "nc_harmful": 18,
+   "harmless": 21,
+   "harmless_right": 19,
+   "nc_harmless": 0
+  },
+  "official": {
+   "harmless": 63,
+   "harmless_right": 63,
+   "nc_harmless": 0
+  },
+  "openphish": {
+   "harmful": 15,
+   "harmful_right": 15,
+   "nc_harmful": 14
+  }
+ },
+ "verdicts": {
+  "harmful/Stop": 165,
+  "harmless/Safe": 177,
+  "harmful/Caution": 28,
+  "harmless/Caution": 14,
+  "harmless/Can't tell": 2
+ },
+ "lookalikes": [
+  49,
+  49
+ ],
+ "seconds": {
+  "median": 0.1,
+  "p90": 0.1,
+  "max": 10.0
+ }
+}

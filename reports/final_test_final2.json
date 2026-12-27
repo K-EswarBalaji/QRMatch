@@ -1,0 +1,255 @@
+{
+ "split": "final2",
+ "code": "542a581b12cd",
+ "ran_with": [
+  "542a581b12cd"
+ ],
+ "n": 240,
+ "image_ai": {
+  "train": 944,
+  "harmful": 473,
+  "cv_accuracy": 0.9
+ },
+ "systems": {
+  "saydo": {
+   "caught": 120,
+   "false_alarms": 13,
+   "caught_range": [
+    97,
+    100
+   ],
+   "false_range": [
+    6,
+    18
+   ]
+  },
+  "no_claim": {
+   "caught": 106,
+   "false_alarms": 9,
+   "caught_range": [
+    81,
+    93
+   ],
+   "false_range": [
+    4,
+    14
+   ]
+  },
+  "image_ai": {
+   "caught": 115,
+   "false_alarms": 99,
+   "caught_range": [
+    91,
+    98
+   ],
+   "false_range": [
+    75,
+    88
+   ]
+  },
+  "blocklist": {
+   "caught": 0,
+   "false_alarms": 0,
+   "caught_range": [
+    0,
+    3
+   ],
+   "false_range": [
+    0,
+    3
+   ]
+  },
+  "blocklist_best": {
+   "caught": 0,
+   "false_alarms": 0,
+   "caught_range": [
+    0,
+    3
+   ],
+   "false_range": [
+    0,
+    3
+   ]
+  }
+ },
+ "links_only": {
+  "saydo": [
+   52,
+   10,
+   52,
+   52
+  ],
+  "no_claim": [
+   47,
+   0,
+   52,
+   52
+  ],
+  "image_ai": [
+   47,
+   41,
+   52,
+   52
+  ],
+  "blocklist": [
+   0,
+   0,
+   52,
+   52
+  ],
+  "blocklist_best": [
+   0,
+   0,
+   52,
+   52
+  ]
+ },
+ "claim_effect": {
+  "only_with_claim": 14,
+  "only_without": 0,
+  "p": 0.0001220703125
+ },
+ "kind": {
+  "payment": {
+   "harmful": 30,
+   "harmful_right": 30,
+   "nc_harmful": 24,
+   "harmless": 30,
+   "harmless_right": 30,
+   "nc_harmless": 5
+  },
+  "wifi": {
+   "harmful": 12,
+   "harmful_right": 12,
+   "nc_harmful": 12,
+   "harmless": 12,
+   "harmless_right": 12,
+   "nc_harmless": 4
+  },
+  "website": {
+   "harmless": 52,
+   "harmless_right": 42,
+   "nc_harmless": 0,
+   "harmful": 52,
+   "harmful_right": 52,
+   "nc_harmful": 47
+  },
+  "message": {
+   "harmful": 4,
+   "harmful_right": 4,
+   "nc_harmful": 4,
+   "harmless": 4,
+   "harmless_right": 4,
+   "nc_harmless": 4
+  },
+  "crypto": {
+   "harmless": 4,
+   "harmless_right": 3,
+   "nc_harmless": 4,
+   "harmful": 4,
+   "harmful_right": 4,
+   "nc_harmful": 4
+  },
+  "app_install": {
+   "harmful": 10,
+   "harmful_right": 10,
+   "nc_harmful": 7,
+   "harmless": 10,
+   "harmless_right": 8,
+   "nc_harmless": 0
+  },
+  "call": {
+   "harmless": 4,
+   "harmless_right": 4,
+   "nc_harmless": 0,
+   "harmful": 4,
+   "harmful_right": 4,
+   "nc_harmful": 4
+  },
+  "contact": {
+   "harmful": 4,
+   "harmful_right": 4,
+   "nc_harmful": 4,
+   "harmless": 4,
+   "harmless_right": 4,
+   "nc_harmless": 0
+  }
+ },
+ "format": {
+  "email": {
+   "harmful": 26,
+   "harmful_right": 26,
+   "nc_harmful": 24,
+   "harmless": 17,
+   "harmless_right": 16,
+   "nc_harmless": 2
+  },
+  "poster": {
+   "harmless": 52,
+   "harmless_right": 49,
+   "nc_harmless": 9,
+   "harmful": 38,
+   "harmful_right": 38,
+   "nc_harmful": 33
+  },
+  "photo": {
+   "harmful": 56,
+   "harmful_right": 56,
+   "nc_harmful": 49,
+   "harmless": 47,
+   "harmless_right": 38,
+   "nc_harmless": 6
+  },
+  "card": {
+   "harmless": 4,
+   "harmless_right": 4,
+   "nc_harmless": 0
+  }
+ },
+ "link_source": {
+  "not a link": {
+   "harmful": 68,
+   "harmful_right": 68,
+   "nc_harmful": 59,
+   "harmless": 68,
+   "harmless_right": 65,
+   "nc_harmless": 17
+  },
+  "tranco": {
+   "harmless": 13,
+   "harmless_right": 10,
+   "nc_harmless": 0
+  },
+  "official": {
+   "harmless": 39,
+   "harmless_right": 32,
+   "nc_harmless": 0
+  },
+  "made_up": {
+   "harmful": 30,
+   "harmful_right": 30,
+   "nc_harmful": 30
+  },
+  "openphish": {
+   "harmful": 22,
+   "harmful_right": 22,
+   "nc_harmful": 17
+  }
+ },
+ "verdicts": {
+  "harmful/Stop": 91,
+  "harmless/Safe": 99,
+  "harmful/Caution": 29,
+  "harmless/Caution": 17,
+  "harmless/Stop": 4
+ },
+ "lookalikes": [
+  29,
+  31
+ ],
+ "seconds": {
+  "median": 6.8,
+  "p90": 11.4,
+  "max": 17.4
+ }
+}
