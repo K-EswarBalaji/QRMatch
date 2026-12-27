@@ -9,6 +9,8 @@ the reasons and what to do next.
 
 It handles websites, payments (including UPI), Wi-Fi, app installs, messages, calls, contacts, crypto and plain text.
 
+![QRMatch home page, with buttons to take a photo or choose a file](screenshots/home.png)
+
 ## How it works
 
 1. **Read the code.** It finds every QR code in a photo, screenshot, PDF or email.
@@ -25,6 +27,15 @@ A restaurant poster says "Secure guest Wi-Fi", but its code joins a network with
 - **It says:** secure Wi-Fi from the restaurant
 - **It does:** joins an open network that anyone nearby can use
 - **Answer:** Stop. "The poster says the Wi-Fi is secure, but this network has no password."
+
+On a phone, from left to right: the home page, a shop poster whose code pays that same shop, and the Wi-Fi poster above.
+The posters are made-up samples.
+
+<p>
+  <img src="screenshots/phone-home.png" width="32%" alt="Home page on a phone">
+  <img src="screenshots/phone-safe.png" width="32%" alt="Safe: the code pays the shop named on the poster">
+  <img src="screenshots/phone-stop.png" width="32%" alt="Stop: the poster says secure Wi-Fi, but the network has no password">
+</p>
 
 ## What the answers mean
 
@@ -139,6 +150,7 @@ won't work.
 | `scripts/` | Building the test sets and running the tests |
 | `tests/` | Automatic tests |
 | `reports/` | Test results |
+| `screenshots/` | The pictures on this page |
 
 **Built with:** Python, FastAPI, zxing-cpp, OpenCV, RapidOCR, Ollama (Qwen2.5 3B), Docker, Playwright, and plain
 HTML, CSS and JavaScript.
