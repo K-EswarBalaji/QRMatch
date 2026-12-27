@@ -115,6 +115,6 @@ def scan(path, visit=None, claim=None, use_model=True, on_step=None):
     reason = reason or next((f.why for f in findings if f.level in ("caution", "unknown")), "") or "What the code does matches what it claims."
     out = {"verdict": v, "reason": reason, "action": action_text, "claim": c,
            "findings": [f.__dict__ for f in findings], "steps": steps, "seconds": round(time.time() - t0, 1)}
-    if a.kind == "payment" and a.fields.get("name"):
+    if v != "Stop" and a.kind == "payment" and a.fields.get("name"):  # on Stop this would name the scammer as the right payee
         out["check_before_paying"] = f"Before paying, check that your UPI app shows the name '{a.fields['name']}'."
     return out
