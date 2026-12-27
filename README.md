@@ -124,7 +124,7 @@ key, so don't share it.
 ```
 .venv\Scripts\python scripts\fetch_blocklists.py          # download today's list of known scam links
 .venv\Scripts\python -m saydo.server --port 8001          # if port 8000 is already in use
-.venv\Scripts\python -m pytest -q                         # run the automatic tests
+.venv\Scripts\python -m pytest -q                         # run the automatic tests (one is skipped: it needs a large test set)
 ```
 
 On macOS or Linux, use `.venv/bin/python` instead of `.venv\Scripts\python`. It hasn't been tested there, and step 5

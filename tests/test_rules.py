@@ -1,3 +1,5 @@
+import pytest
+
 from saydo.rules import check_code, phone_kind, same_name, verdict
 
 
@@ -68,6 +70,8 @@ def test_learned_sticker_look_never_warns():
     from saydo.agent import sticker_check
     from saydo.decode import decode_path
     base = pathlib.Path(__file__).resolve().parents[1] / "data/benchmark/sticker_synth/test2"
+    if not base.exists():
+        pytest.skip("needs the generated sticker set (data/ is not in the repository)")
     rows = [json.loads(l) for l in open(base / "cases.jsonl", encoding="utf-8")]
     found = [sticker_check(p, decode_path(p)[0]) for p in [base / r["file"] for r in rows][:40]]
     assert all(f is None or f.code == "codes_overlap" for f in found)

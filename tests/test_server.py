@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from saydo import server
 
 client = TestClient(server.app)
-DEV = Path(__file__).resolve().parents[1] / "data" / "benchmark" / "dev" / "files"
+FIXTURES = Path(__file__).parent / "fixtures"
 
 
 def test_rejects_unknown_files_and_path_tricks():
@@ -17,7 +17,7 @@ def test_rejects_unknown_files_and_path_tricks():
 
 def test_scan_payment_photo_end_to_end():
     server.state["safebox"] = False  # a payment code needs no visit
-    sid = client.post("/api/scan", files={"file": ("p.jpg", (DEV / "dev-0017.jpg").read_bytes(), "image/jpeg")}).json()["id"]
+    sid = client.post("/api/scan", files={"file": ("p.jpg", (FIXTURES / "payment_poster.jpg").read_bytes(), "image/jpeg")}).json()["id"]
     for _ in range(120):
         r = client.get(f"/api/scan/{sid}").json()
         if "verdict" in r:
